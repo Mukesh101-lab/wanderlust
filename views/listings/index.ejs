@@ -1,0 +1,147 @@
+<% layout("/layouts/boilerplate") -%>
+
+<!-- FILTER BAR -->
+<div class="container mt-4">
+
+    <div class="p-4 filter-box">
+
+        <form method="GET" action="/listings" class="row g-3 align-items-center">
+
+            <!-- SEARCH -->
+            <div class="col-md-6">
+
+                <input
+                    type="text"
+                    name="search"
+                    value="<%= search || '' %>"
+                    class="form-control"
+                    placeholder="🔍 Search listings...">
+
+            </div>
+
+            <!-- SORT -->
+            <div class="col-md-4">
+
+                <select name="price" class="form-select">
+
+                    <option value="">Sort by Price</option>
+
+                    <option value="low" <%= price === "low" ? "selected" : "" %>>
+                        Low → High
+                    </option>
+
+                    <option value="high" <%= price === "high" ? "selected" : "" %>>
+                        High → Low
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- BUTTON -->
+            <div class="col-md-2 d-grid">
+
+                <button type="submit" class="btn btn-dark">
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- LISTINGS -->
+<div class="container mt-4">
+
+    <% if (!allListings || allListings.length === 0) { %>
+
+        <!-- EMPTY STATE -->
+        <div class="text-center py-5">
+
+            <i class="fa-solid fa-house-circle-xmark fa-4x text-muted mb-3"></i>
+
+            <h3>No Listings Found</h3>
+
+            <p class="text-muted">
+                Try adjusting your search or filters.
+            </p>
+
+            <a href="/listings" class="btn btn-outline-dark mt-2">
+                Reset Filters
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <% allListings.forEach(listing => { %>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+
+                        <div class="card border-0 shadow-sm h-100 listing-card">
+
+                            <!-- IMAGE -->
+                            <img
+                                src="<%= listing?.images?.length
+                                    ? listing.images[0].url.replace('/upload','/upload/w_600,h_400,c_fill,q_auto')
+                                    : 'https://via.placeholder.com/600x400?text=No+Image' %>"
+                                class="card-img-top"
+                                style="height:220px; object-fit:cover;"
+                                alt="<%= listing?.title || 'Listing' %>">
+
+                            <!-- BODY -->
+                            <div class="card-body">
+
+                                <h5 class="listing-title mb-1">
+                                    <%= listing?.title || "Untitled" %>
+                                </h5>
+
+                                <p class="listing-location mb-2">
+                                    📍 <%= listing?.location || "Unknown" %>
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <span class="listing-price">
+                                        ₹<%= (listing?.price || 0).toLocaleString("en-IN") %>
+                                        <small class="text-muted fw-normal">/ night</small>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+<!-- FLOATING ACTION BUTTON -->
+<% if (currUser) { %>
+
+    <a
+        href="/listings/new"
+        class="btn btn-danger rounded-circle shadow-lg position-fixed d-flex align-items-center justify-content-center"
+        style="bottom:25px; right:25px; width:60px; height:60px; z-index:1000;">
+
+        <i class="fa-solid fa-plus"></i>
+
+    </a>
+
+<% } %>

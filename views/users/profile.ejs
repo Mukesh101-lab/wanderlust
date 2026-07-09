@@ -1,0 +1,94 @@
+<% layout("/layouts/boilerplate") -%>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <!-- PROFILE CARD -->
+                <div class="profile-card p-4 p-md-5 text-center">
+
+                    <!-- AVATAR -->
+                    <img src="https://ui-avatars.com/api/?name=<%= user?.username || 'User' %>&background=fe424d&color=fff&size=150"
+                        class="rounded-circle mb-3 profile-avatar" width="120" height="120" alt="profile">
+
+                    <!-- NAME -->
+                    <h3 class="profile-name mb-1">
+                        <%= user?.username || "Guest User" %>
+                    </h3>
+
+                    <!-- EMAIL -->
+                    <% if (user?.email) { %>
+                        <p class="profile-email mb-4">
+                            <%= user.email %>
+                        </p>
+                        <% } %>
+
+                            <hr>
+
+                            <!-- STATS -->
+                            <div class="row text-center mt-4 g-3">
+
+                                <div class="col-md-4">
+                                    <div class="stat-box">
+                                        <div class="stat-label">Listings</div>
+                                        <div class="stat-number">
+                                            <%= totalListings || 0 %>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="stat-box">
+                                        <div class="stat-label">Reviews</div>
+                                        <div class="stat-number">
+                                            <%= totalReviews || 0 %>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="stat-box">
+                                        <div class="stat-label">Wishlist</div>
+                                        <div class="stat-number">0</div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <hr class="my-4">
+
+                            <!-- ACTION BUTTONS -->
+                            <div class="profile-actions d-flex flex-wrap justify-content-center gap-2">
+
+                                <a href="/listings" class="btn btn-dark px-4">
+                                    Browse Listings
+                                </a>
+
+                                <a href="/listings/new" class="btn btn-success px-4">
+                                    Create Listing
+                                </a>
+
+                                <form action="/users/logout" method="POST">
+                                    <button class="btn btn-danger px-4">
+                                        Logout
+                                    </button>
+                                </form>
+
+                            </div>
+
+                            <!-- SETTINGS -->
+                            <div class="mt-4">
+                                <button class="btn btn-outline-secondary w-100">
+                                    ⚙️ Account Settings (Coming Soon)
+                                </button>
+                            </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>

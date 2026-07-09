@@ -1,0 +1,64 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+    <div class="row w-100 justify-content-center">
+
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-lg p-5 text-center">
+
+                <!-- ICON -->
+                <div class="mb-4 text-danger" style="font-size: 3.5rem;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <!-- ERROR CODE -->
+                <h1 class="display-4 fw-bold mb-2">
+                    <%= err?.statusCode || 500 %>
+                </h1>
+
+                <!-- TITLE -->
+                <h3 class="fw-semibold mb-3">
+                    Something Went Wrong
+                </h3>
+
+                <!-- MESSAGE -->
+                <p class="text-muted mb-4">
+                    <%= err?.message || "Unexpected error occurred. Please try again later." %>
+                </p>
+
+                <!-- ACTION BUTTONS -->
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+
+                    <a href="/listings" class="btn btn-danger px-4">
+                        <i class="fa-solid fa-house me-2"></i>
+                        Go Home
+                    </a>
+
+                    <button
+                        onclick="history.back()"
+                        class="btn btn-outline-secondary px-4">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Go Back
+                    </button>
+
+                </div>
+
+                <!-- OPTIONAL DEBUG (only in development) -->
+                <% if (process.env.NODE_ENV !== "production") { %>
+                    <hr class="my-4">
+
+                    <small class="text-muted d-block">
+                        <strong>Debug Info:</strong>
+                        <%= err?.stack || "No stack available" %>
+                    </small>
+                <% } %>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

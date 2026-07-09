@@ -1,0 +1,20 @@
+<% const successMsg = typeof success !== "undefined" ? success : null; %>
+<% const errorMsg = typeof error !== "undefined" ? error : null; %>
+
+<div class="row justify-content-center mt-3">
+    <div class="col-md-6">
+
+        <% if (successMsg && successMsg.length) { %>
+            <div class="alert alert-success text-center shadow">
+                <%= successMsg %>
+            </div>
+        <% } %>
+
+        <% if (errorMsg && errorMsg.length) { %>
+            <div class="alert alert-danger text-center shadow">
+                <%= errorMsg %>
+            </div>
+        <% } %>
+
+    </div>
+</div>

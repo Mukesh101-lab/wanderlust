@@ -1,0 +1,265 @@
+<% layout("/layouts/boilerplate") -%>
+
+    <div class="container py-5">
+
+        <div class="row g-4">
+
+            <!-- ================= LEFT CONTENT ================= -->
+            <div class="col-lg-8">
+
+                <!-- TITLE -->
+                <h2 class="listing-title mb-3">
+                    <%= listing?.title || "Untitled Listing" %>
+                </h2>
+
+                <!-- CAROUSEL -->
+                <% if (listing?.images?.length> 0) { %>
+
+                    <div id="listingCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+
+                        <div class="carousel-inner rounded-4 overflow-hidden shadow-sm">
+
+                            <% listing.images.forEach((image, index)=> { %>
+
+                                <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+
+                                    <img src="<%= image.url %>" class="d-block w-100 carousel-img" 
+                                        alt="listing image">
+
+                                </div>
+
+                                <% }) %>
+
+                        </div>
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#listingCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+
+                        <button class="carousel-control-next" type="button" data-bs-target="#listingCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+
+                    </div>
+
+                    <% } %>
+
+                        <!-- DETAILS CARD -->
+                        <div class="card border-0 shadow-sm p-4 mb-4">
+
+                            <h4 class="price-tag mb-3">
+                                ₹<%= listing?.price?.toLocaleString("en-IN") || 0 %> / night
+                            </h4>
+
+                            <p class="mb-3 text-secondary">
+                                <%= listing?.description || "No description available." %>
+                            </p>
+
+                            <p class="text-muted mb-2">
+                                📍 <%= listing?.location || "Unknown location" %>, <%= listing?.country || "" %>
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Owner:</strong>
+                                <%= listing?.owner?.username || "Unknown User" %>
+                            </p>
+
+                        </div>
+
+                        <!-- MAP -->
+                        <div class="map-card card border-0 shadow-sm overflow-hidden mb-4">
+
+                            <iframe style="width:100%; height:300px; border:0;" loading="lazy" allowfullscreen
+                                src="https://www.google.com/maps?q=<%= encodeURIComponent(listing.location || '') %>&output=embed">
+                            </iframe>
+
+                        </div>
+
+                        <!-- ACTION BUTTONS (OWNER ONLY) -->
+                        <% if (currUser && listing?.owner && String(listing.owner._id)===String(currUser._id)) { %>
+
+                            <div class="d-flex gap-2 mb-4">
+
+                                <a class="btn btn-airbnb-dark" href="/listings/<%= listing._id %>/edit">
+                                    Edit Listing
+                                </a>
+
+                                <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+                                    <button class="btn btn-airbnb-danger">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+
+                            <% } %>
+
+                                <hr>
+
+                                <!-- ================= REVIEWS ================= -->
+                                <h3 class="mb-3">Guest Reviews</h3>
+
+                                <% if (listing?.reviews?.length> 0) { %>
+
+                                    <div class="row g-3">
+
+                                        <% listing.reviews.forEach(review=> { %>
+
+                                            <div class="col-md-6">
+
+                                                <div class="card border-0 shadow-sm h-100 p-3">
+
+                                                    <div class="d-flex justify-content-between">
+
+                                                        <strong>
+                                                            <%= review?.author?.username || "User" %>
+                                                        </strong>
+
+                                                        <span class="text-warning">
+                                                            <% for (let i=0; i < review.rating; i++) { %>
+                                                                <i class="fa-solid fa-star"></i>
+                                                                <% } %>
+                                                        </span>
+
+                                                    </div>
+
+                                                    <p class="text-muted mt-2 mb-2">
+                                                        <%= review.comment %>
+                                                    </p>
+
+                                                    <% if ( currUser && (
+                                                        String(review?.author?._id)===String(currUser._id) ||
+                                                        (listing?.owner &&
+                                                        String(listing.owner._id)===String(currUser._id)) ) ) { %>
+
+                                                        <form
+                                                            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                                            method="POST">
+
+                                                            <button class="btn btn-sm btn-outline-danger">
+                                                                Delete
+                                                            </button>
+
+                                                        </form>
+
+                                                        <% } %>
+
+                                                </div>
+
+                                            </div>
+
+                                            <% }) %>
+
+                                    </div>
+
+                                    <% } else { %>
+
+                                        <div class="text-center text-muted border rounded p-4">
+                                            No reviews yet. Be the first to review!
+                                        </div>
+
+                                        <% } %>
+
+            </div>
+
+            <!-- ================= RIGHT SIDEBAR ================= -->
+            <div class="col-lg-4">
+
+                <!-- BOOKING CARD -->
+                <% if (currUser) { %>
+
+                    <div class="card border-0 shadow-sm p-4 booking-card">
+
+                        <h4 class="fw-bold mb-3">Reserve your stay</h4>
+
+                        <form action="/bookings" method="POST">
+
+                            <input type="hidden" name="listingId" value="<%= listing._id %>">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">Check-In</label>
+
+                                <input type="date" name="checkIn" class="form-control" required>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">Check-Out</label>
+
+                                <input type="date" name="checkOut" class="form-control" required>
+
+                            </div>
+
+                            <button class="btn btn-success w-100 fw-bold">
+                                Book Now
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <% } else { %>
+
+                        <div class="alert alert-info text-center">
+                            Please <a href="/auth/login">login</a> to book this property.
+                        </div>
+
+                        <% } %>
+
+                            <!-- REVIEW FORM -->
+                            <% if (currUser) { %>
+
+                                <div class="card review-card border-0 shadow-sm p-4 mt-4">
+
+                                    <h5 class="fw-bold mb-3">Leave a Review</h5>
+
+                                    <form action="/listings/<%= listing._id %>/reviews" method="POST">
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Rating</label>
+
+                                            <div class="star-rating">
+                                                <% for (let i=5; i>= 1; i--) { %>
+                                                    <input type="radio" id="star<%= i %>" name="review[rating]"
+                                                        value="<%= i %>" required>
+                                                    <label for="star<%= i %>">
+                                                        <i class="fa-solid fa-star"></i>
+                                                    </label>
+                                                    <% } %>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+
+                                            <label class="form-label">Comment</label>
+
+                                            <textarea name="review[comment]" class="form-control" rows="3"
+                                                required></textarea>
+
+                                        </div>
+
+                                        <button class="btn btn-dark w-100">
+                                            Submit Review
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                                <% } else { %>
+
+                                    <div class="alert alert-info mt-4">
+                                        Please <a href="/auth/login">Login</a> to post a review.
+                                    </div>
+
+                                    <% } %>
+
+            </div>
+
+        </div>
+
+    </div>

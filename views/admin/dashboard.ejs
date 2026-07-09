@@ -1,0 +1,87 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Admin Dashboard</h2>
+            <p class="text-muted mb-0">Welcome back, <%= currUser.username %></p>
+        </div>
+
+        <a href="/listings" class="btn btn-dark">
+            View Website
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-4">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Users</h6>
+                    <h2 class="fw-bold"><%= totalUsers || 0 %></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Listings</h6>
+                    <h2 class="fw-bold"><%= totalListings || 0 %></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Reviews</h6>
+                    <h2 class="fw-bold"><%= totalReviews || 0 %></h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-lg-6">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Quick Actions</h5>
+
+                    <div class="d-grid gap-2">
+                        <a href="/listings" class="btn btn-outline-dark">
+                            Manage Listings
+                        </a>
+
+                        <a href="/listings/new" class="btn btn-outline-success">
+                            Add New Listing
+                        </a>
+
+                        <a href="/admin/users" class="btn btn-outline-primary">
+                            Manage Users
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Admin Info</h5>
+
+                    <p><strong>Name:</strong> <%= currUser.username %></p>
+                    <p><strong>Email:</strong> <%= currUser.email %></p>
+                    <p><strong>Role:</strong> Admin</p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

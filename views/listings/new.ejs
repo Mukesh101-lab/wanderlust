@@ -1,0 +1,181 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-xl-8 col-lg-9">
+
+            <div class="card create-card p-4 p-md-5">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- HEADER -->
+                    <div class="text-center mb-4">
+
+                        <h2 class="create-title">🏡 Create New Listing</h2>
+
+                        <p class="create-subtitle">
+                            Add details to publish your property
+                        </p>
+
+                    </div>
+
+                    <!-- FORM -->
+                    <form
+                        method="POST"
+                        action="/listings"
+                        enctype="multipart/form-data"
+                        class="needs-validation"
+                        novalidate>
+
+                        <!-- TITLE -->
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">Listing Title</label>
+
+                            <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                placeholder="Beautiful Beach House"
+                                name="listing[title]"
+                                required>
+
+                            <div class="invalid-feedback">
+                                Title is required.
+                            </div>
+
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">Description</label>
+
+                            <textarea
+                                class="form-control"
+                                rows="4"
+                                placeholder="Describe your property..."
+                                name="listing[description]"
+                                required></textarea>
+
+                            <div class="invalid-feedback">
+                                Description is required.
+                            </div>
+
+                        </div>
+
+                        <!-- IMAGES -->
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">Upload Images</label>
+
+                            <input
+                                type="file"
+                                class="form-control"
+                                name="listing[images]"
+                                accept="image/*"
+                                multiple
+                                required>
+
+                            <small class="text-muted">
+                                Upload high-quality images (JPG, PNG, WEBP). You can select multiple files.
+                            </small>
+
+                            <div class="invalid-feedback">
+                                Please upload at least one image.
+                            </div>
+
+                        </div>
+
+                        <!-- PRICE + COUNTRY -->
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label fw-semibold">Price (₹)</label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    placeholder="2500"
+                                    name="listing[price]"
+                                    min="1"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Enter valid price.
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-8 mb-3">
+
+                                <label class="form-label fw-semibold">Country</label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="India"
+                                    name="listing[country]"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Country is required.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- LOCATION -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">Location</label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                placeholder="Varanasi, Uttar Pradesh"
+                                name="listing[location]"
+                                required>
+
+                            <div class="invalid-feedback">
+                                Location is required.
+                            </div>
+
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger flex-grow-1 py-2 fw-semibold">
+
+                                <i class="fa-solid fa-plus me-2"></i>
+                                Create Listing
+
+                            </button>
+
+                            <a
+                                href="/listings"
+                                class="btn btn-outline-secondary py-2">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

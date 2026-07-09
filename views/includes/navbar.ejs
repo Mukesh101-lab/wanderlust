@@ -1,0 +1,122 @@
+<% const user=typeof currUser !=="undefined" ? currUser : null; %>
+
+    <nav class="navbar navbar-expand-md bg-white border-bottom shadow-sm sticky-top">
+
+        <div class="container">
+
+            <!-- BRAND -->
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/listings">
+
+                <i class="fa-regular fa-compass me-2 text-primary"></i>
+
+                Wanderlust
+
+            </a>
+
+            <!-- MOBILE TOGGLE -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- NAV CONTENT -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <!-- LEFT LINKS -->
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/listings">
+                            All Listings
+                        </a>
+                    </li>
+
+                    <% if (user) { %>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-success " href="/listings/new">
+                                Add Listing
+                            </a>
+                        </li>
+
+                        <% } %>
+
+                </ul>
+
+                <!-- RIGHT SIDE -->
+                <ul class="navbar-nav ms-auto align-items-md-center gap-2">
+
+                    <% if (!user) { %>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/auth/register">
+                                Sign Up
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-outline-primary btn-sm px-3" href="/auth/login">
+                                Login
+                            </a>
+                        </li>
+
+                        <% } else { %>
+
+                            <!-- USER DROPDOWN -->
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+                                    data-bs-toggle="dropdown">
+
+                                    <i class="fa-regular fa-user me-2"></i>
+
+                                    <span class="fw-medium">
+                                        <%= user.username %>
+                                    </span>
+
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+
+                                    <li>
+                                        <a class="dropdown-item" href="/users/profile">
+                                            👤 My Profile
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item" href="/bookings/my">
+                                            📅 My Bookings
+                                        </a>
+                                    </li>
+
+                                    <% if (user && user.role==="admin" ) { %>
+                                        <li>
+                                            <a class="dropdown-item text-primary" href="/admin">
+                                                ⚙️ Admin Panel
+                                            </a>
+                                        </li>
+                                        <% } %>
+
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item text-danger" href="/auth/logout">
+                                                    🚪 Logout
+                                                </a>
+                                            </li>
+
+                                </ul>
+
+                            </li>
+
+                            <% } %>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>

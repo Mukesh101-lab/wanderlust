@@ -80,6 +80,8 @@ store.on("error", (err) => {
     console.error("Mongo Session Store Error:", err);
 });
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const sessionConfig = {
     store,
     secret: SESSION_SECRET,
@@ -87,11 +89,13 @@ const sessionConfig = {
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
         maxAge: 1000 * 60 * 60 * 24 * 7,
     },
 };
 
+app.set("trust proxy", 1);
 app.use(session(sessionConfig));
 app.use(flash());
 
@@ -102,6 +106,7 @@ app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
+
 
 // ================= GLOBAL VARIABLES =================
 app.use((req, res, next) => {
